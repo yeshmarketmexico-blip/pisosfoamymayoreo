@@ -307,6 +307,8 @@ h1 em { color: var(--orange); font-style: normal; }
 .antes li { display: flex; gap: 12px; font-size: 14.5px; color: var(--text2); line-height: 1.55; }
 .antes li > span { font-size: 20px; line-height: 1.3; flex-shrink: 0; }
 .antes strong { color: var(--text); }
+.antes p { font-size: 14.5px; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+.exist-cta { display: inline-block; background: #0F7A3F; color: white; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 8px; }
 @media (max-width: 760px) { .antes ul { grid-template-columns: 1fr; } }
 
 /* ── CONFIANZA ── */
@@ -491,29 +493,6 @@ h1 em { color: var(--orange); font-style: normal; }
 }
 .result-wa:hover { background: var(--wa2); }
 
-/* ── TESTIMONIOS ── */
-.testimonios { background: white; padding: 80px 0; border-top: 1px solid var(--border); }
-.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
-.testi-card {
-  background: var(--gray0); border: 1.5px solid var(--border);
-  border-radius: 14px; padding: 28px;
-  display: flex; flex-direction: column; gap: 16px;
-}
-.testi-stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
-.testi-text { font-size: 14.5px; color: var(--text2); line-height: 1.7; font-style: italic; flex: 1; }
-.testi-text::before { content: '"'; font-size: 40px; color: var(--orange); line-height: .8; display: block; margin-bottom: 6px; font-style: normal; font-family: Georgia, serif; }
-.testi-autor { display: flex; align-items: center; gap: 12px; }
-.testi-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--navy); color: white;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 18px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.testi-nombre { font-size: 14px; font-weight: 700; color: var(--navy); }
-.testi-cargo { font-size: 12px; color: var(--gray3); }
-
 /* ── FAQ ── */
 .faq { background: var(--gray0); padding: 80px 0; border-top: 1px solid var(--border); }
 .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 48px; }
@@ -592,13 +571,11 @@ footer {
   .steps-grid { grid-template-columns: 1fr 1fr; }
   .calc-layout { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr; }
-  .testi-grid { grid-template-columns: 1fr 1fr; }
   .nav-links { display: none; }
 }
 @media (max-width: 600px) {
   .precios-grid { grid-template-columns: 1fr; }
   .nichos-grid { grid-template-columns: 1fr; }
-  .testi-grid { grid-template-columns: 1fr; }
   .conf-grid { grid-template-columns: repeat(2,1fr); }
   .steps-grid { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr; }
@@ -638,7 +615,7 @@ footer {
       "@id": "https://pisosfoamymayoreo.com.mx/#organization",
       "name": "YESH MARKET",
       "url": "https://pisosfoamymayoreo.com.mx/",
-      "description": "Proveedor directo de pisos de foamy EVA al mayoreo en México. Pedido mínimo 30 paquetes. Para gimnasios, guarderías, ludotecas, salones de fiestas y academias de artes marciales.",
+      "description": "Fabricante directo de pisos de foamy EVA al mayoreo en México. Pedido mínimo 30 paquetes. Para gimnasios, guarderías, ludotecas, salones de fiestas y academias de artes marciales.",
       "areaServed": { "@type": "Country", "name": "México" },
       "contactPoint": {
         "@type": "ContactPoint",
@@ -667,9 +644,15 @@ footer {
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "08:30",
+          "closes": "16:30"
         }
       ],
       "paymentAccepted": "Tarjeta, transferencia bancaria",
@@ -773,9 +756,10 @@ footer {
       "@type": "FAQPage",
       "@id": "https://pisosfoamymayoreo.com.mx/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Cuál es el pedido mínimo?", "acceptedAnswer": { "@type": "Answer", "text": "El pedido mínimo es de 30 paquetes (≈ 49 m² en 32×32 cm o ≈ 46 m² en 62×62 cm). Puedes mezclar formatos y colores dentro de esos 30 paquetes —por ejemplo, algunos paquetes de 32×32 y otros de 62×62— en un mismo pedido." }},
+        { "@type": "Question", "name": "¿Cuál es el pedido mínimo?", "acceptedAnswer": { "@type": "Answer", "text": "El pedido mínimo es de 30 paquetes (≈ 49 m² en 32×32 cm o ≈ 46 m² en 62×62 cm). Puedes mezclar formatos y colores dentro de esos 30 paquetes —por ejemplo, algunos paquetes de 32×32 y otros de 62×62— en un mismo pedido. Con menos de 30 paquetes te ofrecemos los colores que tengamos en existencia de otras producciones; pregúntanos por WhatsApp cuáles hay." }},
         { "@type": "Question", "name": "¿Por qué el pedido mínimo es de 30 paquetes?", "acceptedAnswer": { "@type": "Answer", "text": "Así garantizamos lote y color uniformes en toda la instalación, flete consolidado y precio de mayoreo. 30 paquetes cubren ≈ 49 m² en 32×32 cm o ≈ 46 m² en 62×62 cm, y puedes mezclar colores y formatos." }},
         { "@type": "Question", "name": "¿Cuánto cuesta el piso de foamy al mayoreo?", "acceptedAnswer": { "@type": "Answer", "text": "Los precios van de $299 a $399 MXN + IVA por paquete según el formato, es decir, entre $182 y $259 por m². Para proyectos de más de 100 paquetes ofrecemos precio especial por volumen. Usa la calculadora o escríbenos para una cotización exacta." }},
+        { "@type": "Question", "name": "¿Cuánto cuesta el piso de foamy 60x60?", "acceptedAnswer": { "@type": "Answer", "text": "El paquete de 4 piezas de 62×62 cm, la medida que se conoce como 60×60, cuesta $299 + IVA en 8 mm y $399 + IVA en 10 mm. Cada paquete cubre 1.54 m², así que sale en ≈ $194 y ≈ $259 por m² + IVA. Un espacio de 5 × 10 m (50 m²) lleva 33 paquetes, sin contar recortes." }},
         { "@type": "Question", "name": "¿Foamy, foami, fomi y goma EVA son lo mismo?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Foamy, foami, fomi y fomy son formas de escribir el mismo material en México; en Sudamérica le dicen goma EVA. También se les conoce como tapete foamy, losetas o cuadros de foamy. Es espuma EVA de celda cerrada, flexible y antiderrapante." }},
         { "@type": "Question", "name": "¿Hacen envíos a toda la República Mexicana?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Enviamos a CDMX, Guadalajara, Monterrey, Puebla, Querétaro y a prácticamente cualquier destino. El costo de flete se cotiza según el volumen del pedido y tu código postal. Escríbenos con esos datos y te lo calculamos." }},
         { "@type": "Question", "name": "¿Emiten factura CFDI?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Emitimos factura CFDI para personas físicas y morales con todos los usos fiscales vigentes. Solo indícanos al confirmar tu pedido. No tiene costo adicional." }},
@@ -831,7 +815,7 @@ footer {
   <div class="wrap">
     <div class="hero-inner">
       <div class="hero-main">
-        <div class="hero-eyebrow">Proveedor directo · Precio de fabricante</div>
+        <div class="hero-eyebrow">Fabricante directo · Precio de mayoreo</div>
         <h1>Pisos de <em>Foamy EVA</em><br>al Mayoreo en México</h1>
         <div class="hero-chips">
           <span>Desde <strong>$299</strong> / paquete + IVA</span>
@@ -861,7 +845,7 @@ footer {
           </a>
           <a href="#calc" class="btn-ghost">📐 Calcular mi proyecto</a>
         </div>
-        <p class="hero-micro">Lunes a viernes de 9:00 a 18:00 · dinos m², color y código postal</p>
+        <p class="hero-micro">Lunes a jueves 8:30 a 17:30, viernes 8:30 a 16:30 · dinos m², color y código postal</p>
         <div class="trust-bar">
           <div class="trust-item"><span class="trust-icon">✅</span> Entrega en toda la República</div>
           <div class="trust-item"><span class="trust-icon">🧾</span> Factura CFDI incluida</div>
@@ -877,7 +861,7 @@ footer {
           loading="eager"
           decoding="async"
         >
-        <div class="hero-badge">Proveedor<br>Directo</div>
+        <div class="hero-badge">Fabricante<br>Directo</div>
       </div>
     </div>
   </div>
@@ -972,12 +956,18 @@ footer {
     </div>
     <p class="precios-nota">Precios en MXN + IVA · Flete cotizado según volumen y destino · Pedido mínimo 30 paquetes</p>
 
+    <div class="antes" id="en-existencia">
+      <h3>¿Necesitas menos de 30 paquetes o te urge? Pregunta por los colores en existencia</h3>
+      <p>El mínimo de 30 paquetes es para producir tu pedido en los colores que elijas. Muchas veces tenemos colores en existencia que quedaron de otra producción y esos sí los podemos ofrecer en menor cantidad. Cambian seguido, así que pregúntanos cuáles hay hoy.</p>
+      <a href="https://wa.me/525525897917?text=Hola%2C%20%C2%BFqu%C3%A9%20colores%20de%20piso%20foamy%20tienen%20en%20existencia%3F" class="exist-cta" target="_blank" rel="noopener">Preguntar qué colores hay hoy</a>
+    </div>
+
     <div class="antes" id="antes-de-cotizar">
       <h3>Antes de cotizar</h3>
       <ul>
         <li><span aria-hidden="true">🚚</span><div><strong>Entrega:</strong> colores en existencia, de 3 a 7 días hábiles a destinos principales. Si no hay existencia del color, se fabrica sobre pedido en 7 a 12 días hábiles. Pregúntanos qué hay en existencia.</div></li>
         <li><span aria-hidden="true">🎨</span><div><strong>Colores:</strong> 21 colores, incluidos tonos pastel. Pide la carta de colores por WhatsApp · puedes mezclar colores en un mismo pedido.</div></li>
-        <li><span aria-hidden="true">🏬</span><div><strong>Bodega y muestras:</strong> bodega en Cuajimalpa, CDMX · lunes a viernes de 9:00 a 18:00 · ahí puedes ver los colores y pedir muestras sin costo.</div></li>
+        <li><span aria-hidden="true">🏬</span><div><strong>Bodega y muestras:</strong> bodega en Cuajimalpa, CDMX · lunes a jueves de 8:30 a 17:30 y viernes de 8:30 a 16:30 · avísanos antes de venir; ahí puedes ver los colores y pedir muestras sin costo.</div></li>
         <li><span aria-hidden="true">💳</span><div><strong>Pago:</strong> transferencia o tarjeta · factura CFDI.</div></li>
       </ul>
     </div>
@@ -988,12 +978,12 @@ footer {
 <section class="confianza">
   <div class="wrap">
     <div class="section-eyebrow" style="color:rgba(255,255,255,0.5)">Por qué elegirnos</div>
-    <h2 class="section-h2" style="color:white;">Proveedor Directo en México</h2>
+    <h2 class="section-h2" style="color:white;">Fabricante Directo en México</h2>
     <div class="conf-grid">
       <div class="conf-item">
         <div class="conf-icon">🏭</div>
         <div class="conf-num">Precio <em>directo</em></div>
-        <div class="conf-label">Sin intermediarios. Precio de proveedor para tu negocio o proyecto.</div>
+        <div class="conf-label">Sin intermediarios. Precio de fábrica para tu negocio o proyecto.</div>
       </div>
       <div class="conf-item">
         <div class="conf-icon">🚚</div>
@@ -1104,7 +1094,7 @@ footer {
         </div>
         <div class="nicho-body">
           <div class="nicho-title">Piso Foamy para Artes Marciales</div>
-          <div class="nicho-desc">Tatami modular para karate, taekwondo y clases infantiles; tatami de 2 cm sobre cotización. Bicolor rojo/azul disponible. Superficie con textura antideslizante para caídas seguras.</div>
+          <div class="nicho-desc">Tatami modular para karate, taekwondo y clases infantiles; tatami de 2 y 2.8 cm desde $299 el paquete. Bicolor rojo/azul disponible. Superficie con textura antideslizante para caídas seguras.</div>
         </div>
         <div class="nicho-footer">
           <span class="nicho-formato">62×62 cm · 8–10 mm · desde $299/pkg</span>
@@ -1120,8 +1110,8 @@ footer {
 <section class="seo-block">
   <div class="wrap">
     <div class="section-eyebrow">Sobre el producto</div>
-    <h2>Pisos de Foamy EVA al Mayoreo — Proveedor Directo en México</h2>
-    <p>Somos proveedores directos de pisos de foamy EVA al mayoreo para empresas, emprendedores y proyectos comerciales en México. Trabajamos con gimnasios, guarderías, ludotecas, salones de fiestas, colegios y academias de artes marciales que necesitan equipar superficies medianas y grandes con un piso seguro, cómodo y de bajo mantenimiento, sin pagar precio de menudeo.</p>
+    <h2>Pisos de Foamy EVA al Mayoreo — Fabricante Directo en México</h2>
+    <p>Somos fabricantes directos de pisos de foamy EVA al mayoreo para empresas, emprendedores y proyectos comerciales en México. Trabajamos con gimnasios, guarderías, ludotecas, salones de fiestas, colegios y academias de artes marciales que necesitan equipar superficies medianas y grandes con un piso seguro, cómodo y de bajo mantenimiento, sin pagar precio de menudeo.</p>
     <p>Nuestros pisos de foamy EVA son piezas modulares tipo rompecabezas que encajan entre sí sin adhesivo ni herramientas. La instalación de 30 m² puede completarse en pocas horas con dos personas, lo que reduce significativamente el costo de mano de obra frente a pisos convencionales.</p>
 
     <h3>¿Qué es el foamy EVA y por qué es el material preferido para espacios activos?</h3>
@@ -1136,7 +1126,7 @@ footer {
     <p>Todos los precios son por paquete, en MXN + IVA. El formato de 62 × 62 cm es el que en el mercado se conoce como "60×60".</p>
 
     <h3>Ventajas de comprar piso de foamy EVA al mayoreo</h3>
-    <p>Compramos directo de fabricante y te trasladamos ese precio sin intermediarios. El pedido mínimo es de 30 paquetes, que puedes combinar entre formatos y colores para ajustarlo a tu proyecto. Recibes lote uniforme (mismo tono de fabricación sin variaciones) y envío coordinado en una sola remesa que reduce los costos logísticos.</p>
+    <p>Somos fabricantes: compras directo, sin intermediarios. El pedido mínimo es de 30 paquetes, que puedes combinar entre formatos y colores para ajustarlo a tu proyecto. Recibes lote uniforme (mismo tono de fabricación sin variaciones) y envío coordinado en una sola remesa que reduce los costos logísticos.</p>
     <p>Para proyectos de gran volumen —una ludoteca de 150 m², un gimnasio de 300 m² o varias sucursales— ofrecemos precio especial. Escríbenos por WhatsApp con las medidas de tu espacio y te cotizamos precio, colores y tiempo de entrega el mismo día.</p>
 
     <div class="seo-chips">
@@ -1210,6 +1200,10 @@ footer {
               <option value="1.6384|32×32 cm · 10 mm|399">32×32 cm · 10 mm · 16 pzas · $399/paquete + IVA</option>
               <option value="1.5376|62×62 cm (tipo 60×60) · 10 mm|399" selected>62×62 cm (tipo 60×60) · 10 mm · 4 pzas · $399/paquete + IVA</option>
               <option value="1.5376|62×62 cm (tipo 60×60) · 8 mm|299">62×62 cm (tipo 60×60) · 8 mm · 4 pzas · $299/paquete + IVA</option>
+              <option value="0.7688|Tatami 62×62 cm (tipo 60×60) · 2 cm|299">Tatami 62×62 cm (tipo 60×60) · 2 cm · 2 pzas · $299/paquete + IVA</option>
+              <option value="0.7688|Tatami 62×62 cm (tipo 60×60) · 2.8 cm|379">Tatami 62×62 cm (tipo 60×60) · 2.8 cm · 2 pzas · $379/paquete + IVA</option>
+              <option value="0.8192|Tatami 32×32 cm · 2 cm|299">Tatami 32×32 cm · 2 cm · 8 pzas · $299/paquete + IVA</option>
+              <option value="0.8192|Tatami 32×32 cm · 2.8 cm|379">Tatami 32×32 cm · 2.8 cm · 8 pzas · $379/paquete + IVA</option>
             </select>
           </div>
           <div class="fg">
@@ -1246,49 +1240,6 @@ footer {
   </div>
 </section>
 
-<!-- TESTIMONIOS -->
-<section class="testimonios">
-  <div class="wrap">
-    <div class="section-eyebrow">Lo que dicen nuestros clientes</div>
-    <h2 class="section-h2">Proyectos Entregados en Todo México</h2>
-    <div class="testi-grid">
-      <div class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-text">Equipamos 3 salones de nuestro gimnasio con el piso 62×62. La calidad es muy buena para el precio y el envío llegó completo a Monterrey en menos de una semana. Ya estamos pensando en el siguiente pedido.</div>
-        <div class="testi-autor">
-          <div class="testi-avatar" style="background:#1A3A60">CR</div>
-          <div>
-            <div class="testi-nombre">Carlos R.</div>
-            <div class="testi-cargo">Dueño de gimnasio · Monterrey, NL</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-text">Pedí para mi guardería el formato 32×32 de 10 mm. El color es uniforme, las piezas encajan perfectas y lo más importante: los papás preguntan si el piso es importado porque se ve muy bien. 100% recomendado.</div>
-        <div class="testi-autor">
-          <div class="testi-avatar" style="background:#2D5016">MG</div>
-          <div>
-            <div class="testi-nombre">Martha G.</div>
-            <div class="testi-cargo">Directora de guardería · CDMX</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-text">Compramos el bicolor para nuestra academia de taekwondo. La atención por WhatsApp fue muy rápida, nos asesoraron sobre qué cantidad pedir y llegó bien empacado. Excelente trato y producto.</div>
-        <div class="testi-autor">
-          <div class="testi-avatar" style="background:#7B2D00">JP</div>
-          <div>
-            <div class="testi-nombre">Jorge P.</div>
-            <div class="testi-cargo">Instructor de taekwondo · Puebla</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap">
@@ -1298,7 +1249,7 @@ footer {
 
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">¿Cuál es el pedido mínimo?<span class="faq-toggle">+</span></div>
-        <div class="faq-a">El pedido mínimo es de 30 paquetes (≈ 49 m² en 32×32 cm o ≈ 46 m² en 62×62 cm). Puedes mezclar formatos y colores dentro de esos 30 paquetes —por ejemplo, algunos paquetes de 32×32 y otros de 62×62— en un mismo pedido.</div>
+        <div class="faq-a">El pedido mínimo es de 30 paquetes (≈ 49 m² en 32×32 cm o ≈ 46 m² en 62×62 cm). Puedes mezclar formatos y colores dentro de esos 30 paquetes —por ejemplo, algunos paquetes de 32×32 y otros de 62×62— en un mismo pedido. Con menos de 30 paquetes te ofrecemos los colores que tengamos en existencia de otras producciones; pregúntanos por WhatsApp cuáles hay.</div>
       </div>
 
       <div class="faq-item">
@@ -1309,6 +1260,11 @@ footer {
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto cuesta el piso de foamy al mayoreo?<span class="faq-toggle">+</span></div>
         <div class="faq-a">Los precios van de $299 a $399 MXN + IVA por paquete según el formato, es decir, entre $182 y $259 por m². Para proyectos de más de 100 paquetes ofrecemos precio especial por volumen. Usa la calculadora o escríbenos para una cotización exacta.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto cuesta el piso de foamy 60x60?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">El paquete de 4 piezas de 62×62 cm, la medida que se conoce como 60×60, cuesta $299 + IVA en 8 mm y $399 + IVA en 10 mm. Cada paquete cubre 1.54 m², así que sale en ≈ $194 y ≈ $259 por m² + IVA. Un espacio de 5 × 10 m (50 m²) lleva 33 paquetes, sin contar recortes.</div>
       </div>
 
       <div class="faq-item">
@@ -1436,13 +1392,15 @@ function calcular() {
   document.getElementById('rCob').textContent   = cobTotal + ' m² cubiertos';
   document.getElementById('rCosto').textContent = '$' + costo + ' MXN + IVA aprox.';
   if (pkgsReal < MINIMO) {
-    warn.textContent = 'Tu espacio necesita ' + pkgsReal + ' paquetes, pero el pedido mínimo es de ' + MINIMO + ' paquetes (puedes combinar formatos y colores). Calculamos el costo con ' + MINIMO + ' paquetes.';
+    warn.textContent = 'Tu espacio necesita ' + pkgsReal + ' paquetes, pero el pedido mínimo es de ' + MINIMO + ' paquetes (puedes combinar formatos y colores). Calculamos el costo con ' + MINIMO + ' paquetes. Si prefieres llevar solo ' + pkgsReal + ', pregúntanos qué colores hay en existencia.';
     warn.style.display = 'block';
   } else {
     warn.style.display = 'none';
   }
 
-  const msg = `Hola, me interesa comprar piso foamy.\n\nÁrea: ${area.toFixed(2)} m²\nFormato: ${medida}\nCantidad: ${pkgsCot} paquetes\n\n¿Me confirman precio, colores disponibles y flete?`;
+  const msg = pkgsReal < MINIMO
+    ? `Hola, me interesa comprar piso foamy.\n\nÁrea: ${area.toFixed(2)} m²\nFormato: ${medida}\nNecesito: ${pkgsReal} paquetes (menos del mínimo de ${MINIMO})\n\n¿Qué colores tienen en existencia?`
+    : `Hola, me interesa comprar piso foamy.\n\nÁrea: ${area.toFixed(2)} m²\nFormato: ${medida}\nCantidad: ${pkgsCot} paquetes\n\n¿Me confirman precio, colores disponibles y flete?`;
   document.getElementById('rWA').href = 'https://wa.me/525525897917?text=' + encodeURIComponent(msg);
 }
 </script>
